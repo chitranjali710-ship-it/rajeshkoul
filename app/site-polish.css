@@ -2950,3 +2950,48 @@ html body:not(#_) .coming-signoff-v2::before {
     grid-template-columns: repeat(2, minmax(0, 320px)) !important;
   }
 }
+
+/* LNS page footer, phones: copyright on one line, then
+   "Privacy Policy | Terms of Use | Privacy choices" as one tidy centred row */
+@media (max-width: 760px) {
+  html body:not(#_) .lns-footer .lns-footer-bottom > p {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    row-gap: 8px;
+  }
+
+  html body:not(#_) .lns-footer .lns-footer-bottom > p .lns-legal-copy {
+    flex: 0 0 100%;
+    text-align: center;
+  }
+
+  html body:not(#_) .lns-footer .lns-footer-bottom > p .lns-legal-copy + i {
+    display: none !important;
+  }
+
+  html body:not(#_) .lns-footer .lns-footer-bottom > p a,
+  html body:not(#_) .lns-footer .lns-footer-bottom > p button {
+    display: inline !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    border: 0 !important;
+    color: #c3ccca !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+  }
+
+  html body:not(#_) .lns-footer .lns-footer-bottom > p i {
+    display: inline-block !important;
+    flex: 0 0 auto;
+    width: 1px !important;
+    height: 11px !important;
+    margin: 0 12px !important;
+    background: #595e5b !important;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { OPEN_CONSENT_EVENT, loadAnalytics, readConsent, saveConsent } from "@/lib/analytics";
+import { clearAnalyticsCookies, OPEN_CONSENT_EVENT, loadAnalytics, readConsent, revokeAnalytics, saveConsent } from "@/lib/analytics";
 import "./consent-notice.css";
 
 /*
@@ -21,6 +21,7 @@ export function ConsentNotice() {
     if (saved) {
       setCurrent(saved.analytics);
       if (saved.analytics) loadAnalytics();
+      else clearAnalyticsCookies();
     } else {
       setOpen(true);
     }
@@ -32,21 +33,24 @@ export function ConsentNotice() {
   // When reopened from "Privacy choices", move focus into the card
   useEffect(() => { if (open && current !== null) firstButtonRef.current?.focus(); }, [open, current]);
 
-  const choose = (allow: boolean) => {
+  const choose = async (allow: boolean) => {
     const wasAllowed = current === true;
     saveConsent(allow);
     setCurrent(allow);
     setOpen(false);
     if (allow) loadAnalytics();
-    // Withdrawing: reload so the statistics script is no longer running on this page.
-    else if (wasAllowed) window.location.reload();
+    // Withdrawing: revoke consent, remove GA cookies, and reload without GTM.
+    else if (wasAllowed) {
+      await revokeAnalytics();
+      window.location.reload();
+    }
   };
 
   if (!open) return null;
 
   return <section className="consent-notice" role="region" aria-label="Cookie preferences">
     <p>
-      🍪 This site uses cookie-free analytics to see which pages are helpful.{" "}
+      🍪 This site uses optional analytics cookies to see which pages are helpful.{" "}
       <a href="/privacy-policy#visitor-statistics">Learn more</a>
       {current !== null && <span className="consent-current"> Currently: {current ? "accepted" : "declined"}.</span>}
     </p>

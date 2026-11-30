@@ -239,7 +239,7 @@ export default async function LeanNervousSystem() {
         <div className="lns-footer-bottom">
           <div className="lns-footer-brand"><Image src="/art/rajesh-koul-wordmark.svg" alt="Rajesh Koul — Building Human-Centered Systems" width={1200} height={420} /></div>
           <nav aria-label="Lean Nervous System footer navigation"><Link href="/home">Home</Link><Link href="/about">About</Link><Link href="/lean-nervous-system">The Lean Nervous System</Link><Link href="/blogs">Insights</Link><Link href="/contact">Contact</Link><a href="https://www.youtube.com/@author.rajeshkoul" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
-          <p>© {new Date().getFullYear()} Rajesh Koul <i /> <a href="/privacy-policy">Privacy Policy</a> <i /> <a href="/terms-of-use">Terms of Use</a> <i /> <PrivacyChoicesButton /></p>
+          <p><span className="lns-legal-copy">© {new Date().getFullYear()} Rajesh Koul</span> <i /> <a href="/privacy-policy">Privacy Policy</a> <i /> <a href="/terms-of-use">Terms of Use</a> <i /> <PrivacyChoicesButton /></p>
         </div>
       </div>
     </footer>
